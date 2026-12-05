@@ -9,6 +9,10 @@ import sys
 
 sys.dont_write_bytecode = True
 
+# Grader runs `python3 -P -s /bot/main.py` from cwd `/`: with -P the script's
+# own directory is NOT on sys.path, so add it before importing our modules.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from generate import render
 
 
@@ -22,6 +26,8 @@ def main():
     data = render(variant)
     with open(path, "wb") as f:
         f.write(data)
+    # Grader reads /output as a different user: make the file world-readable.
+    os.chmod(path, 0o644)
     print("wrote %s (%d bytes, variant %s)" % (path, len(data), variant))
     return 0
 
